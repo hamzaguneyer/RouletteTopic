@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profile: {{ user.username }}</h2>
+<form method="POST" action="{{ url_for('profile_update') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>About Me:
+        <textarea name="bio" rows="4">{{ profile.bio if profile and profile.bio else '' }}</textarea>
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">FREE 100 BUCKS</a>
+    </label>
+    <button type="submit">Edit</button>
+</form>
+{% endblock %}

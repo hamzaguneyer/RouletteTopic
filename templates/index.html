@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Content's</h2>
+
+{% if posts %}
+    {% for post in posts %}
+        <div class="post-card">
+            <h3><a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a></h3>
+            <p class="meta">Owner: {{ post.username }} | {{ post.created_at }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>There is no content. Create a new content!</p>
+{% endif %}
+{% endblock %}

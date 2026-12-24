@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if post %}Edit the content{% else %}New content{% endif %}</h2>
+<form method="POST">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Title: <input type="text" name="title" value="{{ post.title if post else '' }}" required minlength="3"></label>
+    <label>Content: <textarea name="content" rows="6" required minlength="5">{{ post.content if post else '' }}</textarea></label>
+    {% if not post %}
+        <label>Tag's (use , ): <input type="text" name="tags" placeholder="python, flask, web"></label>
+    {% endif %}
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
